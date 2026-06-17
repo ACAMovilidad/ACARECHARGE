@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACA RECHARGE — Kick Off | FIA Road Safety Grant 2027</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --aca-yellow: #FFC107;
+            --aca-yellow-dark: #E5A800;
+            --aca-red: #C8102E;
+            --aca-blue: #003366;
+            --dark: #0a0a0a;
+            --dark-card: #111111;
+            --gray: #888;
+            --light: #f5f5f5;
+            --electric: #00E5FF;
+            --electric-glow: rgba(0, 229, 255, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255,193,7,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0,229,255,0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 2rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,193,7,0.15);
+            border: 1px solid rgba(255,193,7,0.4);
+            color: var(--aca-yellow);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            animation: fadeInDown 1s ease;
+        }
+
+        .badge i { font-size: 0.9rem; }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--aca-yellow) 0%, var(--electric) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--aca-yellow);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            color: var(--gray);
+            font-size: 1.5rem;
+        }
+
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            display: inline-block;
+            color: var(--aca-yellow);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .map-section {
+            background: var(--dark-card);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .map-container {
+            background: #0d1b2a;
+            border-radius: 16px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            min-height: 500px;
+        }
+
+        .map-svg {
+            width: 100%;
+            height: auto;
+        }
+
+        .corridor-path {
+            fill: none;
+            stroke-width: 4;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            filter: drop-shadow(0 0 8px var(--electric-glow));
+            animation: dash 3s ease-in-out infinite;
+        }
+
+        .corridor-atlantico {
+            stroke: var(--electric);
+        }
+
+        .corridor-productivo {
+            stroke: var(--aca-yellow);
+        }
+
+        .station-marker {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .station-marker:hover {
+            transform: scale(1.3);
+        }
+
+        .station-marker circle {
+            fill: var(--dark);
+            stroke-width: 3;
+            filter: drop-shadow(0 0 6px currentColor);
+        }
+
+        .station-marker.atlantico circle { stroke: var(--electric); }
+        .station-marker.productivo circle { stroke: var(--aca-yellow); }
+
+        .station-label {
+            font-size: 0.75rem;
+            fill: white;
+            font-weight: 600;
+            text-anchor: middle;
+        }
+
+        .city-label {
+            font-size: 0.9rem;
+            fill: white;
+            font-weight: 700;
+            text-anchor: middle;
+        }
+
+        .map-legend {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            box-shadow: 0 0 8px currentColor;
+        }
+
+        .legend-dot.atlantico { background: var(--electric); }
+        .legend-dot.productivo { background: var(--aca-yellow); }
+
+        .corridors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .corridor-card {
+            background: var(--dark-card);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .corridor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .corridor-card-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .corridor-card-img::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 100px;
+            background: linear-gradient(to top, var(--dark-card), transparent);
+        }
+
+        .corridor-card-body {
+            padding: 1.5rem;
+        }
+
+        .corridor-card-body h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .corridor-card-body p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .corridor-meta {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .corridor-meta span {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .corridor-meta span i {
+            color: var(--aca-yellow);
+            margin-right: 0.3rem;
+        }
+
+        .news-section {
+            background: linear-gradient(180deg, var(--dark) 0%, var(--dark-card) 100%);
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .news-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .news-card:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: rgba(255,193,7,0.3);
+            transform: translateY(-3px);
+        }
+
+        .news-source {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--aca-yellow);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.8rem;
+        }
+
+        .news-card h4 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 0.8rem;
+        }
+
+        .news-card p {
+            font-size: 0.85rem;
+            color: var(--gray);
+            line-height: 1.5;
+        }
+
+        .news-date {
+            font-size: 0.75rem;
+            color: var(--gray);
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--aca-yellow), var(--electric));
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 0.3rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--dark);
+            border: 3px solid var(--aca-yellow);
+            margin-left: -5px;
+        }
+
+        .timeline-item.active::before {
+            background: var(--aca-yellow);
+            box-shadow: 0 0 12px var(--aca-yellow);
+        }
+
+        .timeline-month {
+            font-size: 0.8rem;
+            color: var(--aca-yellow);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-desc {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .social-grid {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .social-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .social-btn.instagram { background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); }
+        .social-btn.facebook { background: #1877F2; }
+        .social-btn.web { background: var(--aca-blue); }
+        .social-btn.linkedin { background: #0A66C2; }
+
+        .budget-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .budget-card {
+            background: var(--dark-card);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .budget-card .amount {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--aca-yellow);
+            margin-bottom: 0.5rem;
+        }
+
+        .budget-card .label {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .budget-card.highlight {
+            background: linear-gradient(135deg, rgba(255,193,7,0.1), rgba(0,229,255,0.05));
+            border-color: rgba(255,193,7,0.3);
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        footer .aca-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--aca-yellow);
+            margin-bottom: 1rem;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        @keyframes dash {
+            0% { stroke-dasharray: 0, 1000; opacity: 0.5; }
+            50% { stroke-dasharray: 500, 500; opacity: 1; }
+            100% { stroke-dasharray: 1000, 0; opacity: 0.5; }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .hero-stats { gap: 1.5rem; }
+            .stat-number { font-size: 1.8rem; }
+            .map-section { padding: 1.5rem; }
+            .corridors-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="badge">
+            <i class="fas fa-bolt"></i>
+            FIA Road Safety Grant 2027 — Kick Off
+        </div>
+        <h1>
+            ACA <span class="highlight">RECHARGE</span>
+        </h1>
+        <p class="hero-subtitle">
+            Where your journey gets charged. Argentina's first interurban electric corridor network, powered by the Automobile Club of Argentina and the FIA.
+        </p>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <span class="stat-number">2</span>
+                <span class="stat-label">Pilot Corridors</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">€44K</span>
+                <span class="stat-label">Total Investment</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">12</span>
+                <span class="stat-label">Project Months</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">80+</span>
+                <span class="stat-label">ETIA Charging Points</span>
+            </div>
+        </div>
+    </div>
+    <div class="scroll-indicator">
+        <i class="fas fa-chevron-down"></i>
+    </div>
+</section>
+
+<!-- INTERACTIVE MAP -->
+<section>
+    <div class="section-header fade-in">
+        <span class="section-label">Infrastructure</span>
+        <h2>The Pilot Corridors</h2>
+        <p>Two strategic routes connecting Argentina's main productive and tourism hubs, with fast-charging stations at key ACA locations.</p>
+    </div>
+    <div class="map-section fade-in">
+        <div class="map-container">
+            <svg class="map-svg" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="500" fill="#0d1b2a" rx="16"/>
+                <path d="M 400 80 Q 420 100 450 120 L 480 150 Q 500 170 520 200 L 540 250 Q 550 280 540 320 L 520 380 Q 510 420 480 450 L 450 480 Q 420 490 400 480 L 380 450 Q 360 420 350 380 L 340 320 Q 330 280 340 250 L 350 200 Q 360 170 380 150 L 400 120 Q 390 100 400 80 Z" fill="#1a2332" stroke="#2a3a4a" stroke-width="2"/>
+                <path class="corridor-path corridor-atlantico" d="M 420 280 Q 440 300 460 320 Q 480 340 500 360 Q 520 380 540 400 Q 550 420 540 440" stroke-dasharray="10,5"/>
+                <path class="corridor-path corridor-productivo" d="M 420 280 Q 400 260 380 240 Q 360 220 340 200 Q 320 180 300 160 Q 280 140 260 120" stroke-dasharray="10,5"/>
+                <circle cx="420" cy="280" r="8" fill="white" stroke="var(--aca-yellow)" stroke-width="3"/>
+                <text x="420" y="265" class="city-label">BUENOS AIRES</text>
+                <circle cx="540" cy="440" r="6" fill="white" stroke="var(--electric)" stroke-width="2"/>
+                <text x="540" y="465" class="city-label" style="font-size:0.8rem">MAR DEL PLATA</text>
+                <circle cx="260" cy="120" r="6" fill="white" stroke="var(--aca-yellow)" stroke-width="2"/>
+                <text x="260" y="105" class="city-label" style="font-size:0.8rem">CÓRDOBA</text>
+                <g class="station-marker atlantico">
+                    <circle cx="460" cy="320" r="5" fill="var(--dark)" stroke="var(--electric)" stroke-width="2"/>
+                    <text x="460" y="310" class="station-label">Chascomús</text>
+                </g>
+                <g class="station-marker atlantico">
+                    <circle cx="500" cy="360" r="5" fill="var(--dark)" stroke="var(--electric)" stroke-width="2"/>
+                    <text x="500" y="350" class="station-label">Dolores</text>
+                </g>
+                <g class="station-marker atlantico">
+                    <circle cx="530" cy="390" r="5" fill="var(--dark)" stroke="var(--electric)" stroke-width="2"/>
+                    <text x="530" y="380" class="station-label">Castelli</text>
+                </g>
+                <g class="station-marker productivo">
+                    <circle cx="380" cy="240" r="5" fill="var(--dark)" stroke="var(--aca-yellow)" stroke-width="2"/>
+                    <text x="380" y="230" class="station-label">San Nicolás</text>
+                </g>
+                <g class="station-marker productivo">
+                    <circle cx="340" cy="200" r="5" fill="var(--dark)" stroke="var(--aca-yellow)" stroke-width="2"/>
+                    <text x="340" y="190" class="station-label">Rosario</text>
+                </g>
+                <g class="station-marker productivo">
+                    <circle cx="300" cy="160" r="5" fill="var(--dark)" stroke="var(--aca-yellow)" stroke-width="2"/>
+                    <text x="300" y="150" class="station-label">Villa María</text>
+                </g>
+                <text x="560" y="350" fill="var(--electric)" font-size="0.85rem" font-weight="700" font-family="Space Grotesk">
+                    <tspan x="560" dy="0">ATLANTIC</tspan>
+                    <tspan x="560" dy="18">CORRIDOR</tspan>
+                </text>
+                <text x="180" y="200" fill="var(--aca-yellow)" font-size="0.85rem" font-weight="700" font-family="Space Grotesk">
+                    <tspan x="180" dy="0">PRODUCTIVE</tspan>
+                    <tspan x="180" dy="18">CORRIDOR</tspan>
+                </text>
+                <text x="480" y="380" fill="var(--gray)" font-size="0.75rem" text-anchor="middle">~400 km | National Route 2</text>
+                <text x="320" y="220" fill="var(--gray)" font-size="0.75rem" text-anchor="middle">~700 km | National Route 9</text>
+            </svg>
+        </div>
+        <div class="map-legend">
+            <div class="legend-item">
+                <div class="legend-dot atlantico"></div>
+                <span>Atlantic Corridor (BA → Mar del Plata)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot productivo"></div>
+                <span>Productive Corridor (BA → Córdoba)</span>
+            </div>
+            <div class="legend-item">
+                <i class="fas fa-circle" style="color: white; font-size: 0.6rem; margin-right: 0.5rem;"></i>
+                <span>Selected ACA stations</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CORRIDOR DETAIL CARDS -->
+<section>
+    <div class="corridors-grid fade-in">
+        <div class="corridor-card">
+            <div class="corridor-card-img" style="background-image: url('https://storage.lacapitalmdp.com/c2ba255524af516adcdfe6ed0c08ef83c1d3380d.jpg');">
+                <div style="position: absolute; top: 1rem; left: 1rem; background: var(--electric); color: var(--dark); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.75rem; font-weight: 700; z-index: 2;">CORRIDOR 1</div>
+            </div>
+            <div class="corridor-card-body">
+                <h3 style="color: var(--electric);">Atlantic Corridor</h3>
+                <p><strong>Buenos Aires → Mar del Plata</strong> via National Route 2. Argentina's most important tourism axis, with over 3 million vehicles per year. YPF already consolidated 20+ charging points on this route; ACA completes the network with high-power infrastructure at its strategic stations.</p>
+                <div class="corridor-meta">
+                    <span><i class="fas fa-road"></i> 400 km</span>
+                    <span><i class="fas fa-charging-station"></i> 3 ACA stations</span>
+                    <span><i class="fas fa-users"></i> 3M+ travelers/year</span>
+                </div>
+            </div>
+        </div>
+        <div class="corridor-card">
+            <div class="corridor-card-img" style="background-image: url('https://www.cfkargentina.com/wp-content/uploads/2013/07/ruta9.jpg');">
+                <div style="position: absolute; top: 1rem; left: 1rem; background: var(--aca-yellow); color: var(--dark); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.75rem; font-weight: 700; z-index: 2;">CORRIDOR 2</div>
+            </div>
+            <div class="corridor-card-body">
+                <h3 style="color: var(--aca-yellow);">Productive Corridor</h3>
+                <p><strong>Buenos Aires → Córdoba</strong> via National Route 9. The country's main productive axis, connecting the port of Buenos Aires with Argentina's industrial heartland. A critical route for freight transport and logistics fleets.</p>
+                <div class="corridor-meta">
+                    <span><i class="fas fa-road"></i> 700 km</span>
+                    <span><i class="fas fa-charging-station"></i> 3 ACA stations</span>
+                    <span><i class="fas fa-truck"></i> Logistics hub</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NEWS & MEDIA — 2026 + ACA + ELECTROMOBILITY -->
+<section class="news-section">
+    <div class="section-header fade-in">
+        <span class="section-label">Press & Media</span>
+        <h2>ACA in the News (2026)</h2>
+        <p>2026 media coverage on ACA and electric mobility in Argentina.</p>
+    </div>
+    <div class="news-grid fade-in">
+        <a href="https://www.tycsports.com/automovilismo/el-aca-reinauguro-la-unidad-servicial-de-villa-maria-mas-prestaciones-e-infraestructura-renovada-id721084.html" target="_blank" class="news-card">
+            <div class="news-source">
+                <i class="fas fa-tv"></i>
+                TyC Sports
+            </div>
+            <h4>ACA Reinaugurates Villa María Service Unit with ETIA Electric Charger</h4>
+            <p>Reinauguration with Governor Martín Llaryora and Mayor Eduardo Accastello. The station added an ETIA electric charger with 30% discount for ACA members. Full infrastructure renovation within the YPF-ACA network.</p>
+            <div class="news-date">
+                <i class="far fa-calendar"></i>
+                March 27, 2026
+            </div>
+        </a>
+
+        <a href="https://diarioelnorte.com.ar/aca-reinaugura-estacion-clave-en-villa-maria-con-carga-electrica/" target="_blank" class="news-card">
+            <div class="news-source">
+                <i class="fas fa-newspaper"></i>
+                Diario El Norte
+            </div>
+            <h4>ACA Reinaugures Key Station in Villa María with Electric Charging</h4>
+            <p>The historic Villa María station —opened in 1939, the Club's thirteenth— is renovated with ETIA electric charging technology, consolidating ACA's commitment to future mobility on the productive corridor.</p>
+            <div class="news-date">
+                <i class="far fa-calendar"></i>
+                March 2026
+            </div>
+        </a>
+
+        <a href="https://autoxarg.com.ar/2026/01/08/etia-y-el-automovil-club-argentino-aca-sellan-un-acuerdo-estrategico-para-expandir-la-movilidad-electrica-en-el-pais/" target="_blank" class="news-card">
+            <div class="news-source">
+                <i class="fas fa-newspaper"></i>
+                Autoxarg.com.ar
+            </div>
+            <h4>ETIA and ACA Sign Strategic Agreement to Expand Electric Mobility</h4>
+            <p>ETIA becomes the exclusive charging solutions provider for electric vehicles at all ACA locations. 80+ charging points planned for 2026.</p>
+            <div class="news-date">
+                <i class="far fa-calendar"></i>
+                January 8, 2026
+            </div>
+        </a>
+
+        <a href="https://inteligenciaargentina.ar/energia/autos-electricos-en-argentina-cuanto-cuesta-cargarlos-y-donde-estan-los-surtidores-en-2026" target="_blank" class="news-card">
+            <div class="news-source">
+                <i class="fas fa-bolt"></i>
+                Inteligencia Argentina
+            </div>
+            <h4>Electric Cars in Argentina: The 2026 Infrastructure Map</h4>
+            <p>The country surpassed 260 public charging points. The Route 2 corridor to the Atlantic Coast already guarantees 100% electric travel to Mar del Plata.</p>
+            <div class="news-date">
+                <i class="far fa-calendar"></i>
+                May 30, 2026
+            </div>
+        </a>
+
+        <a href="https://www.pv-magazine-latam.com/2026/02/04/se-viene-el-boom-de-la-electromovilidad-en-argentina-esta-preparada-la-red-de-recarga/" target="_blank" class="news-card">
+            <div class="news-source">
+                <i class="fas fa-solar-panel"></i>
+                PV Magazine Latam
+            </div>
+            <h4>Is the EV Boom Coming? Is the Charging Network Ready?</h4>
+            <p>In 2025, 26,632 electrified vehicles were registered (+88% vs 2024). Decree 49/2025 establishes 0% tariff for EVs with a quota of 50,000 units/year.</p>
+            <div class="news-date">
+                <i class="far fa-calendar"></i>
+                February 4, 2026
+            </div>
+        </a>
+
+        <a href="https://surtidores.com.ar/etia-y-el-automovil-club-argentino-aca-sellan-un-acuerdo-estrategico-para-expandir-la-movilidad-electrica-en-el-pais/" target="_blank" class="news-card">
+            <div class="news-source">
+                <i class="fas fa-gas-pump"></i>
+                Surtidores.com.ar
+            </div>
+            <h4>ACA Strengthens Alliance with ETIA for National Charging Network</h4>
+            <p>Implementation will prioritize strategic road corridors with 80+ charging points in 2026, integrating parking, offices, hotels, and service stations.</p>
+            <div class="news-date">
+                <i class="far fa-calendar"></i>
+                January 8, 2026
+            </div>
+        </a>
+    </div>
+</section>
+
+<!-- TIMELINE -->
+<section>
+    <div class="section-header fade-in">
+        <span class="section-label">Action Plan</span>
+        <h2>Implementation Timeline</h2>
+        <p>12 months of work to consolidate the pilot corridors and lay the foundation for national expansion.</p>
+    </div>
+    <div class="timeline fade-in">
+        <div class="timeline-item active">
+            <div class="timeline-month">June — July 2026</div>
+            <div class="timeline-title">Phase 1: Station Mapping & Selection</div>
+            <div class="timeline-desc">Identification of priority ACA locations on both corridors. Technical assessments of electrical capacity and infrastructure needs.</div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-month">August — September 2026</div>
+            <div class="timeline-title">Phase 2: Engineering Design</div>
+            <div class="timeline-desc">Electrical upgrade plans, agreements with ETIA and equipment providers. EV signage and corridor demarcation design.</div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-month">October — November 2026</div>
+            <div class="timeline-title">Phase 3: Communication & Campaign</div>
+            <div class="timeline-desc">Digital campaign launch, interactive corridor map, informational materials at stations, and outreach to specialized media.</div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-month">December 2026 — January 2027</div>
+            <div class="timeline-title">Phase 4: Pilot Launch</div>
+            <div class="timeline-desc">Operational launch of corridors. Signage installation, charging tests, and initial monitoring.</div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-month">February — May 2027</div>
+            <div class="timeline-title">Phase 5: Evaluation & Scaling</div>
+            <div class="timeline-desc">Continuous monitoring, results evaluation, final report with recommendations for national model expansion.</div>
+        </div>
+    </div>
+</section>
+
+<!-- BUDGET -->
+<section>
+    <div class="section-header fade-in">
+        <span class="section-label">Funding</span>
+        <h2>Investment Structure</h2>
+        <p>Co-financed project by the FIA Road Safety Grant and institutional contribution from ACA.</p>
+    </div>
+    <div class="budget-cards fade-in">
+        <div class="budget-card highlight">
+            <div class="amount">€44,000</div>
+            <div class="label">Total Budget</div>
+        </div>
+        <div class="budget-card">
+            <div class="amount">€30,000</div>
+            <div class="label">FIA Grant (68%)</div>
+        </div>
+        <div class="budget-card">
+            <div class="amount">€14,000</div>
+            <div class="label">ACA Contribution (32%)</div>
+        </div>
+        <div class="budget-card">
+            <div class="amount">80+</div>
+            <div class="label">ETIA Points<br>(Additional Investment)</div>
+        </div>
+    </div>
+</section>
+
+<!-- SOCIAL MEDIA -->
+<section>
+    <div class="section-header fade-in">
+        <span class="section-label">Community</span>
+        <h2>Follow Us</h2>
+        <p>Official ACA channels to track ACA RECHARGE development and sustainable mobility.</p>
+    </div>
+    <div class="social-grid fade-in">
+        <a href="https://www.instagram.com/acamovilidad/" target="_blank" class="social-btn instagram">
+            <i class="fab fa-instagram"></i>
+            @acamovilidad
+        </a>
+        <a href="https://www.facebook.com/AutomovilClubArgentino/" target="_blank" class="social-btn facebook">
+            <i class="fab fa-facebook-f"></i>
+            ACA Official
+        </a>
+        <a href="https://www.aca.org.ar" target="_blank" class="social-btn web">
+            <i class="fas fa-globe"></i>
+            aca.org.ar
+        </a>
+        <a href="https://www.linkedin.com/company/autom%C3%B3vil-club-argentino/" target="_blank" class="social-btn linkedin">
+            <i class="fab fa-linkedin-in"></i>
+            ACA LinkedIn
+        </a>
+    </div>
+</section>
+
+<!-- IMPACT -->
+<section>
+    <div class="section-header fade-in">
+        <span class="section-label">Vision</span>
+        <h2>Expected Impact</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;" class="fade-in">
+        <div style="background: var(--dark-card); border-radius: 16px; padding: 2rem; border: 1px solid rgba(255,255,255,0.05); text-align: center;">
+            <i class="fas fa-leaf" style="font-size: 2.5rem; color: var(--electric); margin-bottom: 1rem;"></i>
+            <h3 style="font-family: 'Space Grotesk'; font-size: 1.2rem; margin-bottom: 0.5rem;">Decarbonization</h3>
+            <p style="color: var(--gray); font-size: 0.9rem;">Emission reduction on Argentina's most traveled interurban corridors, leveraging the country's high-renewable energy matrix.</p>
+        </div>
+        <div style="background: var(--dark-card); border-radius: 16px; padding: 2rem; border: 1px solid rgba(255,255,255,0.05); text-align: center;">
+            <i class="fas fa-shield-alt" style="font-size: 2.5rem; color: var(--aca-yellow); margin-bottom: 1rem;"></i>
+            <h3 style="font-family: 'Space Grotesk'; font-size: 1.2rem; margin-bottom: 0.5rem;">Road Safety</h3>
+            <p style="color: var(--gray); font-size: 0.9rem;">Safe, standardized infrastructure for EV users, integrated with ACA's roadside assistance network, a leader in road safety.</p>
+        </div>
+        <div style="background: var(--dark-card); border-radius: 16px; padding: 2rem; border: 1px solid rgba(255,255,255,0.05); text-align: center;">
+            <i class="fas fa-chart-line" style="font-size: 2.5rem; color: var(--aca-yellow); margin-bottom: 1rem;"></i>
+            <h3 style="font-family: 'Space Grotesk'; font-size: 1.2rem; margin-bottom: 0.5rem;">Replicability</h3>
+            <p style="color: var(--gray); font-size: 0.9rem;">Pilot model designed to scale nationwide, with methodology transferable to other FIA clubs in the region.</p>
+        </div>
+        <div style="background: var(--dark-card); border-radius: 16px; padding: 2rem; border: 1px solid rgba(255,255,255,0.05); text-align: center;">
+            <i class="fas fa-users" style="font-size: 2.5rem; color: var(--electric); margin-bottom: 1rem;"></i>
+            <h3 style="font-family: 'Space Grotesk'; font-size: 1.2rem; margin-bottom: 0.5rem;">Mass Adoption</h3>
+            <p style="color: var(--gray); font-size: 0.9rem;">Eliminating "range anxiety" as the primary barrier to electric vehicle purchase in Argentina.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="aca-logo">ACA</div>
+    <p><strong>Automobile Club of Argentina</strong> — Founded in 1904</p>
+    <p style="margin-top: 0.5rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+        ACA RECHARGE is a project developed by the Transformation & New Business Strategy Team at ACA, with support from the FIA Road Safety Grant Programme 2027.
+    </p>
+    <p style="margin-top: 1.5rem; font-size: 0.75rem; color: #555;">
+        Contact: Andrea Cabanelas — Head of Mobility Strategies | andrea_cabanelas@aca.org.ar
+    </p>
+</footer>
+
+<script>
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, observerOptions);
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
